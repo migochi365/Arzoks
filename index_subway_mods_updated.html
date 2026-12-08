@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subway Mods</title>
+<style>
+:root{
+  --yellow:#ffd43b; --blue:#087e9d; --navy:#101e2b;
+  --panel:#20394a; --muted:#bdd0d9; --line:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:#fff;font-family:Arial,sans-serif}
+header{background:var(--yellow);color:#172631;padding:20px 16px;text-align:center;font-size:27px;font-weight:900}
+nav{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;padding:15px;background:#20394a}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold}
+nav a:hover{color:var(--yellow)}
+.hero{text-align:center;padding:42px 15px;background:linear-gradient(135deg,#087e9d,#17344d)}
+.hero h1{font-size:clamp(28px,5vw,40px);color:var(--yellow);margin:0 0 12px}
+.hero p{color:#d7edf3;line-height:1.5;margin:7px auto;max-width:650px}
+.badge{display:inline-block;background:rgba(255,212,59,.15);border:1px solid var(--yellow);color:var(--yellow);padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
+.search{display:block;width:min(92%,700px);margin:22px auto;padding:15px;border:0;border-radius:12px;font-size:16px;outline:2px solid transparent}
+.search:focus{outline-color:var(--yellow)}
+h2{padding:0 18px;margin:28px 0 8px}
+.section-note{padding:0 18px;color:var(--muted);font-size:14px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;padding:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;text-align:center;display:flex;flex-direction:column;align-items:center;min-height:220px}
+.card .emoji{font-size:42px}
+.card h3{margin:10px 0 6px}
+.card p{color:var(--muted);font-size:13px;line-height:1.5;flex:1}
+.card button,.submit,.modal button{background:var(--yellow);color:#172631;border:0;border-radius:9px;padding:12px;font-weight:bold;width:100%;cursor:pointer}
+.card button:hover,.submit:hover,.modal button:hover{filter:brightness(.95)}
+.tag{font-size:11px;color:var(--yellow);font-weight:bold;text-transform:uppercase;letter-spacing:.5px}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;padding:15px}
+.map{background:linear-gradient(145deg,#087e9d,#20394a);border:1px solid var(--line);border-radius:13px;padding:18px;text-align:center}
+.map strong{display:block;margin:7px 0}
+.map small{color:#d7edf3}
+section.form{margin:18px;padding:20px;background:var(--panel);border-radius:15px}
+.form input,.form textarea{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font:inherit}
+.form textarea{min-height:90px;resize:vertical}
+.notice{margin:15px 18px;padding:14px 16px;border-left:4px solid var(--yellow);background:#20394a;border-radius:8px;color:#d7edf3;font-size:13px;line-height:1.5}
+footer{text-align:center;padding:25px;color:#a8bdc9;font-size:13px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--yellow);border-radius:16px;padding:22px;max-width:440px;width:100%;box-shadow:0 15px 50px #0008}
+.modal h3{color:var(--yellow);margin-top:0}
+.modal p{color:#d7edf3;line-height:1.55;font-size:14px}
+.modal .close{margin-top:10px;background:#d7edf3}
+@media(max-width:420px){nav{gap:14px}.mods{grid-template-columns:1fr 1fr}.card{padding:13px}.card .emoji{font-size:34px}}
+@media(max-width:330px){.mods{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>🚇 SUBWAY MODS</header>
+<nav>
+  <a href="#home">Accueil</a>
+  <a href="#features">Fonctionnalités</a>
+  <a href="#maps">Maps</a>
+  <a href="#mods">Mods</a>
+  <a href="#submit">Proposer</a>
+</nav>
+
+<main>
+<div class="hero" id="home">
+  <h1>SUBWAY MODS</h1>
+  <p>Ton espace pour découvrir les personnalisations de Subway Surfers.</p>
+  <p>Retrouve Morrow, les maps, les skins et les autres mods au même endroit.</p>
+  <span class="badge">DESIGN JAUNE & BLEU</span>
+</div>
+
+<input class="search" id="search" placeholder="🔎 Rechercher Morrow, maps, skins..." aria-label="Rechercher">
+
+<h2 id="features">⚡ Fonctionnalités</h2>
+<p class="section-note">Explore les catégories disponibles sur le site.</p>
+<div class="mods" id="catalogue">
+  <article class="card" data-search="morrow mod menu fonctionnalités">
+    <div class="emoji">🚀</div><span class="tag">Mod</span>
+    <h3>Morrow</h3>
+    <p>Une fiche dédiée à Morrow et à ses fonctionnalités. Les informations et liens pourront être ajoutés ici.</p>
+    <button onclick="details('Morrow','Cette rubrique présente Morrow. Ajoute le lien officiel et les informations exactes du projet pour que le bouton puisse y conduire.')">Voir Morrow</button>
+  </article>
+  <article class="card" data-search="unlock all débloquer contenu">
+    <div class="emoji">🔓</div><span class="tag">Fonction</span>
+    <h3>Unlock All</h3>
+    <p>Rubrique consacrée à la fonction « Unlock All » et à son fonctionnement.</p>
+    <button onclick="details('Unlock All','Cette page peut expliquer la fonction Unlock All. Le site web ne débloque pas lui-même les éléments dans Subway Surfers.')">En savoir plus</button>
+  </article>
+  <article class="card" data-search="maps cartes villes mondes">
+    <div class="emoji">🗺️</div><span class="tag">Cartes</span>
+    <h3>Maps</h3>
+    <p>Retrouve les différentes cartes et leurs informations dans la section Maps.</p>
+    <button onclick="document.getElementById('maps').scrollIntoView({behavior:'smooth'})">Voir les maps</button>
+  </article>
+  <article class="card" data-search="skins personnages custom">
+    <div class="emoji">🧍</div><span class="tag">Personnalisation</span>
+    <h3>Skins</h3>
+    <p>Une catégorie pour présenter les personnages et skins personnalisés.</p>
+    <button onclick="details('Skins','La rubrique Skins pourra accueillir les noms, aperçus et liens des skins compatibles.')">Découvrir</button>
+  </article>
+  <article class="card" data-search="hoverboards boards planches">
+    <div class="emoji">🛹</div><span class="tag">Personnalisation</span>
+    <h3>Hoverboards</h3>
+    <p>Présente les planches et leurs personnalisations.</p>
+    <button onclick="details('Hoverboards','La rubrique Hoverboards pourra présenter les différentes planches et leurs personnalisations.')">Découvrir</button>
+  </article>
+  <article class="card" data-search="custom sky ciel textures">
+    <div class="emoji">🌌</div><span class="tag">Personnalisation</span>
+    <h3>Custom Sky & Textures</h3>
+    <p>Les ciels et textures personnalisés pour modifier l'apparence du jeu.</p>
+    <button onclick="details('Custom Sky & Textures','Cette rubrique pourra regrouper les ciels et textures personnalisés.')">Découvrir</button>
+  </article>
+</div>
+
+<h2 id="maps">🌍 Maps</h2>
+<p class="section-note">Emplacements prêts à compléter avec les noms et visuels des maps prises en charge.</p>
+<div class="maps" id="mapList">
+  <div class="map" data-search="map 1"><div class="emoji">🏙️</div><strong>Map 1</strong><small>À compléter</small></div>
+  <div class="map" data-search="map 2"><div class="emoji">🌆</div><strong>Map 2</strong><small>À compléter</small></div>
+  <div class="map" data-search="map 3"><div class="emoji">🌉</div><strong>Map 3</strong><small>À compléter</small></div>
+  <div class="map" data-search="autres maps"><div class="emoji">➕</div><strong>Autres maps</strong><small>À ajouter</small></div>
+</div>
+
+<div class="notice">
+  <strong>À savoir :</strong> ce site est un catalogue/une interface. Les boutons ne modifient pas directement le jeu et ne débloquent pas les maps ou objets dans Subway Surfers. Pour rendre les liens fonctionnels, il faudra ajouter les URL réelles des projets et vérifier leur compatibilité.
+</div>
+
+<section class="form" id="submit">
+  <h2>📤 Proposer un mod</h2>
+  <p>Tu souhaites ajouter une map ou une personnalisation au catalogue ?</p>
+  <input id="modName" placeholder="Nom du mod ou de la map">
+  <input id="modAuthor" placeholder="Ton pseudo">
+  <textarea id="modDescription" placeholder="Description et lien (facultatif)"></textarea>
+  <button class="submit" onclick="submitMod()">Envoyer ma proposition</button>
+  <p id="message" aria-live="polite"></p>
+</section>
+</main>
+
+<footer>Subway Mods © 2026<br>Projet communautaire non officiel.</footer>
+
+<div class="modal-backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeDetails()">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <button class="close" onclick="closeDetails()">Fermer</button>
+  </div>
+</div>
+
+<script>
+function details(name,text){
+  document.getElementById('modalTitle').textContent=name;
+  document.getElementById('modalText').textContent=text;
+  document.getElementById('backdrop').classList.add('open');
+}
+function closeDetails(){document.getElementById('backdrop').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetails()});
+
+document.getElementById('search').addEventListener('input',function(){
+  const value=this.value.toLowerCase().trim();
+  document.querySelectorAll('#catalogue .card, #mapList .map').forEach(item=>{
+    const text=(item.innerText+' '+(item.dataset.search||'')).toLowerCase();
+    item.style.display=text.includes(value)?'':'none';
+  });
+});
+
+function submitMod(){
+  const name=document.getElementById('modName').value.trim();
+  const author=document.getElementById('modAuthor').value.trim();
+  const description=document.getElementById('modDescription').value.trim();
+  const message=document.getElementById('message');
+  if(!name||!author||!description){
+    message.textContent='Remplis les trois champs pour préparer ta proposition.';
+    return;
+  }
+  message.textContent='Proposition préparée ! Pour recevoir réellement les propositions, il faudra connecter un service de formulaire ou une base de données.';
+}
+</script>
+</body>
+</html>
